@@ -1,0 +1,1428 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Welcome to Our Secret Place</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&db=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <style>
+      :root {
+        --bg-gradient: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);
+        --primary-pink: #ffb7b2;
+        --primary-blue: #b3c5ff;
+        --accent-color: #ff85a2;
+        --glass-bg: rgba(255, 255, 255, 0.45);
+        --glass-border: rgba(255, 255, 255, 0.6);
+        --text-dark: #000000; /* Mengubah warna teks utama menjadi hitam */
+        --text-muted: #000000; /* Mengubah warna muted menjadi hitam */
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: "Poppins", sans-serif;
+        -webkit-tap-highlight-color: transparent;
+        /* Menonaktifkan seleksi teks agar tidak bisa di-copy dengan mudah */
+        -webkit-user-select: none;
+        -moz-user-select: none;
+        -ms-user-select: none;
+        user-select: none;
+      }
+
+      body {
+        background: var(--bg-gradient);
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: var(--text-dark);
+        overflow-x: hidden;
+        position: relative;
+        padding: 15px;
+      }
+
+      /* Ambient Animated Elements */
+      .floating-elements {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 1;
+      }
+
+      .floating-item {
+        position: absolute;
+        display: block;
+        opacity: 0.6;
+        animation: floatAnimation 8s infinite linear;
+      }
+
+      @keyframes floatAnimation {
+        0% {
+          transform: translateY(110vh) rotate(0deg) scale(0.8);
+          opacity: 0;
+        }
+        10% {
+          opacity: 0.7;
+        }
+        90% {
+          opacity: 0.7;
+        }
+        100% {
+          transform: translateY(-10vh) rotate(360deg) scale(1.2);
+          opacity: 0;
+        }
+      }
+
+      /* Glassmorphism Containers */
+      .app-container {
+        width: 100%;
+        max-width: 480px;
+        background: rgba(255, 255, 255, 0.35);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid var(--glass-border);
+        border-radius: 30px;
+        padding: 30px 24px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.06);
+        z-index: 10;
+        position: relative;
+        transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        min-height: 520px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      /* Page Layout Engine */
+      .page-section {
+        display: none;
+        animation: fadeIn 0.6s ease-out forwards;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        width: 100%;
+      }
+
+      .page-section.active {
+        display: flex;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(15px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Typography Styles */
+      h1 {
+        font-size: 22px;
+        font-weight: 600;
+        color: #4a4a77;
+        margin-bottom: 8px;
+        letter-spacing: -0.3px;
+      }
+
+      h2 {
+        font-size: 18px;
+        font-weight: 600;
+        color: #555588;
+        margin-bottom: 12px;
+      }
+
+      p.subtitle {
+        font-size: 13px;
+        color: #000000; /* Mengubah warna subtitle menjadi hitam */
+        line-height: 1.6;
+        margin-bottom: 24px;
+        font-weight: 400;
+      }
+
+      /* Form Controls & Inputs */
+      .input-group {
+        width: 100%;
+        margin-bottom: 20px;
+        position: relative;
+      }
+
+      .input-field {
+        width: 100%;
+        padding: 14px 20px;
+        background: rgba(255, 255, 255, 0.6);
+        border: 1px solid rgba(255, 255, 255, 0.8);
+        border-radius: 16px;
+        font-size: 14px;
+        color: var(--text-dark);
+        outline: none;
+        transition: all 0.3s ease;
+        text-align: center;
+        letter-spacing: 1px;
+        box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.02);
+      }
+
+      .input-field:focus {
+        background: rgba(255, 255, 255, 0.9);
+        border-color: var(--accent-color);
+        box-shadow: 0 0 12px rgba(255, 133, 162, 0.2);
+      }
+
+      /* Styled Premium Buttons */
+      .btn {
+        background: linear-gradient(135deg, #ffc2cd 0%, #b8caff 100%);
+        border: none;
+        padding: 13px 28px;
+        border-radius: 16px;
+        color: #4a4a77;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(184, 202, 255, 0.3);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        border: 1px solid rgba(255, 255, 255, 0.4);
+      }
+
+      .btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(255, 183, 178, 0.5);
+        background: linear-gradient(135deg, #ffb7b2 0%, #a3b8ff 100%);
+      }
+
+      .btn:active {
+        transform: translateY(1px);
+      }
+
+      .btn-outline {
+        background: rgba(255, 255, 255, 0.4);
+        border: 1px solid var(--glass-border);
+      }
+
+      .btn-outline:hover {
+        background: rgba(255, 255, 255, 0.7);
+      }
+
+      .btn-group {
+        display: flex;
+        gap: 12px;
+        width: 100%;
+        justify-content: center;
+        margin-top: 15px;
+      }
+
+      .pin-container {
+        display: flex;
+        justify-content: center;
+        gap: 14px;
+        margin-bottom: 24px;
+      }
+
+      .pin-area {
+        position: relative;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-bottom: 30px;
+        padding: 12px 20px;
+      }
+
+      /* PIN INPUT */
+      .pin-input {
+        width: 52px;
+        height: 60px;
+        border-radius: 20px;
+        border: 1.5px solid rgba(255, 255, 255, 0.55);
+        background: rgba(255, 255, 255, 0.18);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        text-align: center;
+        font-size: 26px;
+        font-weight: 600;
+        color: #fff;
+        outline: none;
+        transition: all 0.28s ease;
+        box-shadow:
+          inset 0 1px 4px rgba(255, 255, 255, 0.15),
+          0 8px 18px rgba(255, 255, 255, 0.06);
+      }
+
+      .pin-input:focus {
+        border-color: #ffc7dc;
+        transform: translateY(-4px) scale(1.03);
+        box-shadow:
+          0 0 22px rgba(255, 183, 213, 0.35),
+          0 10px 22px rgba(255, 255, 255, 0.08);
+      }
+
+      .pin-input:hover {
+        transform: translateY(-3px);
+      }
+
+      /* FLOWERS */
+      .flower {
+        position: absolute;
+        width: 18px;
+        height: 18px;
+        background: #ffd6e7;
+        border-radius: 50%;
+        opacity: 0.9;
+        animation: flowerFloat 4s ease-in-out infinite;
+      }
+
+      /* petals */
+      .flower::before,
+      .flower::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: 50%;
+        background: inherit;
+      }
+
+      .flower::before { transform: rotate(60deg); }
+      .flower::after { transform: rotate(120deg); }
+
+      /* center */
+      .flower span {
+        position: absolute;
+        width: 6px;
+        height: 6px;
+        background: #fff5c2;
+        border-radius: 50%;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+      }
+
+      /* POSITIONS */
+      .flower-1 { top: -8px; left: -2px; }
+      .flower-2 { top: -14px; right: 8px; width: 14px; height: 14px; animation-delay: 1s; }
+      .flower-3 { bottom: -10px; left: 22px; width: 12px; height: 12px; animation-delay: 2s; }
+
+      /* HEARTS */
+      .heart {
+        position: absolute;
+        color: #ff9db7;
+        font-size: 15px;
+        opacity: 0.75;
+        animation: heartFloat 3s ease-in-out infinite;
+        text-shadow: 0 0 10px rgba(255, 182, 193, 0.4);
+      }
+
+      .heart-1 { right: -10px; top: 8px; }
+      .heart-2 { bottom: -8px; right: 20px; font-size: 12px; animation-delay: 1.2s; }
+
+      /* ANIMATION */
+      @keyframes flowerFloat {
+        0%, 100% { transform: translateY(0px) rotate(0deg); }
+        50% { transform: translateY(-7px) rotate(8deg); }
+      }
+
+      @keyframes heartFloat {
+        0%, 100% { transform: translateY(0px) scale(1); }
+        50% { transform: translateY(-5px) scale(1.08); }
+      }
+
+      /* MOBILE */
+      @media (max-width: 480px) {
+        .pin-container { gap: 10px; }
+        .pin-input { width: 44px; height: 54px; font-size: 20px; border-radius: 16px; }
+        .flower-1 { left: 4px; }
+        .heart-1 { right: -4px; }
+      }
+
+      /* Page 2: Elegant Countdown Clock - 3 Atas 3 Bawah */
+      .timer-container {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+        row-gap: 28px;
+        margin: 35px 0;
+        width: 100%;
+        max-width: 380px;
+      }
+
+      .timer-box {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 8px 4px;
+        transition: all 0.3s ease;
+        cursor: default;
+      }
+
+      .timer-box::before {
+        content: "";
+        position: absolute;
+        bottom: -6px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 0%;
+        height: 2px;
+        background: linear-gradient(90deg, rgba(255, 133, 162, 0.8), rgba(179, 197, 255, 0.8));
+        border-radius: 20px;
+        transition: 0.35s ease;
+      }
+
+      .timer-box::after {
+        content: ":";
+        position: absolute;
+        right: -10px;
+        top: 34%;
+        transform: translateY(-50%);
+        font-size: 24px;
+        font-weight: 400;
+        color: #000000; /* Mengubah tanda titik dua menjadi hitam */
+        font-family: "Cormorant Garamond", serif;
+      }
+
+      .timer-container .timer-box:nth-child(3)::after,
+      .timer-container .timer-box:nth-child(6)::after { 
+        display: none; 
+      }
+      
+      .timer-box:hover { transform: translateY(-4px); }
+      .timer-box:hover::before { width: 70%; }
+      .timer-box:hover .timer-val { color: #ff85a2; text-shadow: 0 0 12px rgba(255, 133, 162, 0.18); }
+
+      .timer-val {
+        font-size: 36px;
+        font-weight: 500;
+        line-height: 1;
+        color: #000000; /* Mengubah nilai angka waktu menjadi hitam */
+        letter-spacing: 2px;
+        font-family: "Cormorant Garamond", serif;
+        transition: 0.3s ease;
+      }
+
+      .timer-label {
+        margin-top: 8px;
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        color: #000000; /* Mengubah tulisan label teks (Years, Months, dst) menjadi hitam */
+        font-family: "Poppins", sans-serif;
+        font-weight: 500;
+      }
+
+      @media (max-width: 480px) {
+        .timer-container { gap: 8px; row-gap: 20px; }
+        .timer-val { font-size: 28px; letter-spacing: 1px; }
+        .timer-box::after { right: -6px; font-size: 18px; }
+        .timer-label { font-size: 9px; letter-spacing: 1px; }
+      }
+
+      /* Page 3: Cute Interactive Surprise Cake */
+      .cake-scene {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 2rem 0 2.5rem;
+      }
+
+      .cake-wrap {
+        position: relative;
+        width: 220px;
+        height: 240px;
+      }
+
+      .candles {
+        position: absolute;
+        top: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        gap: 16px;
+        z-index: 20;
+      }
+
+      .candle-unit {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .flame {
+        width: 14px;
+        height: 22px;
+        background: radial-gradient(ellipse at 50% 60%, #fffbe0 30%, #f9c84a 70%, #e88020 100%);
+        border-radius: 50% 50% 40% 40%;
+        margin-bottom: 2px;
+        animation: flicker 1.5s ease-in-out infinite;
+        filter: drop-shadow(0 0 10px rgba(255, 180, 50, 0.7));
+      }
+
+      @keyframes flicker {
+        0%, 100% { transform: scaleX(1) scaleY(1); }
+        50% { transform: scaleX(0.88) scaleY(1.12); }
+      }
+
+      .candle {
+        width: 14px;
+        height: 54px;
+        border-radius: 10px;
+        background: repeating-linear-gradient(to bottom, #a8c8f0 0px, #a8c8f0 7px, #dceefa 7px, #dceefa 14px);
+        box-shadow: inset -2px 0 4px rgba(0, 0, 0, 0.1);
+      }
+
+      .frosting-top {
+        position: absolute;
+        top: 60px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        z-index: 10;
+      }
+
+      .puff {
+        width: 28px;
+        height: 26px;
+        border-radius: 50%;
+        margin: 0 -4px;
+        background: #f5f0e8;
+        box-shadow: inset -2px -2px 4px rgba(0, 0, 0, 0.08);
+      }
+
+      .cake-tag {
+        position: absolute;
+        top: 66px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 46px;
+        height: 32px;
+        background: #fffff0;
+        border-radius: 5px;
+        z-index: 14;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+      }
+
+      .cake-body {
+        position: absolute;
+        top: 78px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 182px;
+        height: 112px;
+        border-radius: 22px 22px 16px 16px;
+        background: #a8c8e8;
+        box-shadow:
+          inset 6px 0 12px rgba(255, 255, 255, 0.25),
+          inset -6px 0 12px rgba(0, 0, 0, 0.08),
+          inset 0 8px 16px rgba(255, 255, 255, 0.3),
+          0 12px 20px rgba(0, 0, 0, 0.12);
+        overflow: hidden;
+        z-index: 5;
+      }
+
+      .cake-body::before {
+        content: "";
+        position: absolute;
+        left: 14px;
+        top: 10px;
+        width: 30px;
+        height: 82px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.18);
+      }
+
+      .stars {
+        position: absolute;
+        top: 96px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 170px;
+        display: flex;
+        justify-content: space-around;
+        z-index: 12;
+      }
+
+      .star {
+        color: #4a80b8;
+        font-size: 26px;
+        line-height: 1;
+        filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.15));
+      }
+
+      .swag-wrap {
+        position: absolute;
+        top: 132px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 190px;
+        z-index: 12;
+      }
+
+      .swag-svg { width: 100%; height: 44px; }
+      .rosette {
+        position: absolute;
+        top: 126px;
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        background: radial-gradient(circle at 40% 35%, #f8f4ec, #d8cfc0);
+        box-shadow: inset -1px -1px 3px rgba(0, 0, 0, 0.1);
+        z-index: 15;
+      }
+      .rosette.left { left: 12px; }
+      .rosette.right { right: 12px; }
+
+      .pearls {
+        position: absolute;
+        bottom: 36px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 190px;
+        display: flex;
+        justify-content: center;
+        gap: 4px;
+        z-index: 12;
+      }
+
+      .pearl {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #f6f3ee;
+        box-shadow: inset -1px -1px 2px rgba(0, 0, 0, 0.15);
+      }
+
+      .plate {
+        position: absolute;
+        width: 210px;
+        height: 24px;
+        background: #f8f2eb;
+        border-radius: 50px;
+        bottom: 18px;
+        left: 50%;
+        transform: translateX(-50%);
+        box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+        z-index: 1;
+      }
+
+      /* Bento Box Grid Menu */
+      .bento-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+        width: 100%;
+        margin-top: 15px;
+      }
+
+      .bento-item {
+        background: rgba(255, 255, 255, 0.45);
+        border: 1px solid var(--glass-border);
+        border-radius: 20px;
+        padding: 20px 15px;
+        cursor: pointer;
+        transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .bento-item::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(135deg, rgba(255, 183, 178, 0.2) 0%, rgba(179, 197, 255, 0.2) 100%);
+        opacity: 0;
+        transition: opacity 0.3s ease;
+      }
+
+      .bento-item:hover {
+        transform: translateY(-4px);
+        background: rgba(255, 255, 255, 0.65);
+        box-shadow: 0 10px 20px rgba(142, 197, 252, 0.15);
+      }
+
+      .bento-item:hover::before { opacity: 1; }
+      .bento-icon { font-size: 24px; margin-bottom: 10px; z-index: 2; color: #6c7cd4; transition: transform 0.3s; }
+      .bento-item:hover .bento-icon { transform: scale(1.15); }
+      .bento-title { font-size: 13px; font-weight: 600; color: #000000; margin-bottom: 4px; z-index: 2; } /* Bento title ke hitam */
+      .bento-desc { font-size: 11px; color: #000000; line-height: 1.4; z-index: 2; } /* Bento desc ke hitam */
+
+      /* Instax Gallery Style */
+      .photo-hero-box {
+        width: 100%;
+        height: 180px;
+        border: 2px dashed rgba(255,255,255,0.5);
+        border-radius: 28px;
+        background: rgba(255,255,255,0.08);
+        backdrop-filter: blur(10px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 22px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .photo-hero-box::before {
+        content: "📷";
+        position: absolute;
+        top: 14px;
+        left: 16px;
+        font-size: 20px;
+        opacity: 0.7;
+      }
+
+      .photo-hero-text {
+        text-align: center;
+        font-size: 18px;
+        font-weight: 700;
+        color: white;
+        line-height: 1.3;
+        text-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      }
+
+      .photobooth-container {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+        width: 100%;
+        margin-bottom: 20px;
+        align-items: start;
+      }
+
+      .instax-card {
+        background: #ffffff;
+        padding: 10px 10px 22px 10px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+        border-radius: 4px;
+        transform: rotate(-2deg);
+        transition: all 0.3s ease;
+      }
+
+      .instax-card:nth-child(2) { transform: rotate(3deg); }
+      .instax-card:hover { transform: scale(1.05) rotate(0deg); z-index: 5; box-shadow: 0 15px 30px rgba(0, 0, 0, 0.08); }
+
+      .instax-img-frame {
+        width: 100%;
+        aspect-ratio: 1/1;
+        background: #eaeaff;
+        border-radius: 2px;
+        overflow: hidden;
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .instax-img-frame img { width: 100%; height: 100%; object-fit: cover; }
+      .instax-caption {
+        font-family: "Poppins", sans-serif;
+        font-size: 11px;
+        font-weight: 500;
+        color: #000000; /* Caption instax menjadi hitam */
+        text-align: center;
+        margin-top: 12px;
+        letter-spacing: -0.2px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      /* Spotify Player Skin */
+      .spotify-card {
+        background: rgba(255, 255, 255, 0.6);
+        border: 1px solid rgba(255, 255, 255, 0.8);
+        border-radius: 24px;
+        padding: 20px;
+        width: 100%;
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.03);
+        text-align: left;
+        margin-top: 15px;
+      }
+
+      .spotify-header { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+      .spotify-album-art {
+        width: 64px;
+        height: 64px;
+        background: linear-gradient(135deg, #b3c5ff 0%, #ffb7b2 100%);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 24px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .spotify-track-info { flex-grow: 1; }
+      .spotify-title { font-size: 15px; font-weight: 600; color: #000000; margin-bottom: 2px; } /* Judul lagu ke hitam */
+      .spotify-artist { font-size: 12px; color: #000000; } /* Artis lagu ke hitam */
+
+      .spotify-lyrics-box {
+        background: rgba(255, 255, 255, 0.4);
+        border-radius: 16px;
+        padding: 14px;
+        margin-bottom: 16px;
+        border-left: 4px solid var(--accent-color);
+      }
+
+      .spotify-lyrics-line { font-size: 12.5px; font-weight: 500; color: #000000; line-height: 1.6; font-style: italic; } /* Lirik awal ke hitam */
+      .spotify-progress-bar { width: 100%; height: 4px; background: rgba(0, 0, 0, 0.06); border-radius: 2px; margin-bottom: 15px; position: relative; cursor: pointer; }
+      .spotify-progress-fill { height: 100%; width: 0%; background: var(--accent-color); border-radius: 2px; position: absolute; top: 0; left: 0; transition: width 0.1s linear; }
+      .spotify-controls { display: flex; justify-content: center; align-items: center; gap: 22px; color: #000000; font-size: 16px; margin-bottom: 15px; } /* Kontrol spotify ke hitam */
+
+      .spotify-play-btn {
+        width: 42px;
+        height: 42px;
+        background: #5b5b8c;
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+      .spotify-play-btn:hover { transform: scale(1.08); background: var(--accent-color); }
+      .spotify-footer-links { display: flex; justify-content: space-between; font-size: 11px; border-top: 1px solid rgba(0, 0, 0, 0.04); padding-top: 12px; }
+      .spotify-link { color: #6473c7; text-decoration: none; font-weight: 500; display: flex; align-items: center; gap: 4px; }
+
+      /* Envelope Overlay */
+      .envelope-wrapper { position: relative; width: 100%; max-width: 240px; height: 140px; margin: 25px auto; perspective: 1000px; cursor: pointer; }
+      .envelope { width: 100%; height: 100%; background: #fff0f2; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.8); box-shadow: 0 10px 20px rgba(0, 0, 0, 0.03); display: flex; align-items: center; justify-content: center; position: relative; transition: transform 0.5s; }
+      .envelope-wrapper:hover .envelope { transform: translateY(-5px); }
+      .envelope-heart { font-size: 32px; color: var(--accent-color); animation: heartPulse 1.5s infinite; }
+      @keyframes heartPulse { 0% { transform: scale(1); } 50% { transform: scale(1.12); } 100% { transform: scale(1); } }
+
+      /* Extended Letter Modal */
+      .letter-modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(74, 74, 119, 0.3); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); z-index: 100; justify-content: center; align-items: center; padding: 20px; }
+      .letter-paper { background: #ffffff; width: 100%; max-width: 400px; border-radius: 24px; padding: 28px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15); animation: zoomIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); max-height: 85vh; overflow-y: auto; position: relative; }
+      @keyframes zoomIn { from { transform: scale(0.9); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+      .letter-text { font-size: 13px; line-height: 1.7; color: #000000; text-align: justify; white-space: pre-line; margin-bottom: 20px; } /* Surat teks jadi hitam */
+
+      .back-nav { align-self: flex-start; font-size: 12px; color: #000000; cursor: pointer; margin-bottom: 15px; display: inline-flex; align-items: center; gap: 6px; font-weight: 500; transition: color 0.2s; } /* Navigasi kembali ke hitam */
+      .back-nav:hover { color: var(--accent-color); }
+
+      /* PRESENT PAGE */
+      .gift-box-wrapper { margin-top: 30px; cursor: pointer; display: flex; flex-direction: column; align-items: center; }
+      .gift-box { position: relative; width: 120px; height: 100px; transition: transform 0.3s ease; }
+      .gift-box:hover { transform: scale(1.06) rotate(-2deg); }
+
+      .gift-lid { position: absolute; top: -18px; left: 50%; transform: translateX(-50%); width: 120px; height: 36px; border-radius: 14px; background: linear-gradient(135deg, #ff9fc0, #ffd5e5); box-shadow: 0 6px 12px rgba(0,0,0,0.1), inset 0 2px 4px rgba(255,255,255,0.4); z-index: 10; transition: 0.7s cubic-bezier(.22,1,.36,1); transform-origin: bottom center; }
+      .gift-ribbon-v { position: absolute; top: -18px; left: 50%; transform: translateX(-50%); width: 20px; height: 118px; border-radius: 10px; background: linear-gradient(to bottom, #ff5f95, #ff7cab); z-index: 11; transition: 0.5s ease; }
+      .gift-body { position: absolute; bottom: 0; left: 0; width: 120px; height: 82px; border-radius: 0 0 16px 16px; background: linear-gradient(135deg, #a8d8f0, #c5e8ff); box-shadow: 0 10px 24px rgba(0,0,0,0.1), inset 4px 0 10px rgba(255,255,255,0.2); z-index: 5; overflow: hidden; }
+      .gift-ribbon-h { position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 20px; height: 100%; background: linear-gradient(to bottom, #ff5f95, #ff7cab); }
+      .gift-emoji { display: none; font-size: 64px; text-align: center; animation: giftBounce 0.8s ease; }
+
+      .gift-box.open .gift-lid { transform: translateX(-50%) translateY(-40px) rotate(-25deg); opacity: 0; }
+      .gift-box.open .gift-ribbon-v { opacity: 0; }
+      .gift-box.open .gift-body { animation: giftBounce 0.6s ease; }
+      .gift-box.open .gift-emoji { display: block; }
+      .gift-box.open .gift-body, .gift-box.open .gift-ribbon-h { display: none; }
+
+      @keyframes giftBounce { 0% { transform: scale(1); } 30% { transform: scale(1.1) rotate(-4deg); } 60% { transform: scale(0.95) rotate(3deg); } 100% { transform: scale(1) rotate(0deg); } }
+      @keyframes revealGift { 0% { opacity: 0; transform: translateY(40px) scale(0.9); } 60% { opacity: 1; transform: translateY(-6px) scale(1.02); } 100% { opacity: 1; transform: translateY(0) scale(1); } }
+
+      .gift-tap-text { margin-top: 14px; font-size: 13px; color: black; } /* Tap text kado ke hitam */
+      .gift-card-content { margin-top: 28px; display: none; opacity: 0; width: 100%; }
+      .gift-card-content.show { display: block; animation: revealGift 0.8s ease forwards; }
+
+      .gift-photo { width: 100%; border-radius: 24px; overflow: hidden; margin-bottom: 18px; }
+      .gift-photo img { width: 100%; display: block; }
+      .gift-message { font-size: 14px; line-height: 1.7; color: #000000; text-align: center; margin-bottom: 18px; background: rgba(255,255,255,0.08); padding: 16px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.08); backdrop-filter: blur(10px); } /* Gift info message ke hitam */
+      .gift-song-header { text-align: center; margin-bottom: 18px; }
+      .gift-song-bigtitle { font-size: 32px; font-weight: 700; line-height: 1; background: linear-gradient(135deg, #ffd6e7 0%, #000000 45%, #ffc1d6 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-shadow: 0 4px 18px rgba(255,255,255,0.12); margin-bottom: 8px; letter-spacing: -1px; }
+      
+      .gift-song-bigartist { font-size: 15px; color: #000000; letter-spacing: 4px; text-transform: uppercase; font-weight: 500; }
+
+      .gift-lyric-box { background: linear-gradient(180deg, rgba(255,255,255,0.12), rgba(255,255,255,0.08)); border-radius: 24px; padding: 20px; margin-bottom: 20px; border: 1px solid rgba(255,255,255,0.08); backdrop-filter: blur(14px); }
+      .gift-lyric-main { color: #000000; font-size: 15px; line-height: 1.8; text-align: center; font-weight: 600; margin-bottom: 16px; } /* Lirik kado ke hitam */
+      .gift-lyric-desc { color: #000000; font-size: 13px; line-height: 1.8; text-align: center; } /* Deskripsi lirik kado ke hitam */
+
+      .gift-music-card { background: rgba(255, 255, 255, 0.9); border: 1px solid rgba(255, 255, 255, 0.7); border-radius: 24px; padding: 16px 18px; display: flex; align-items: center; justify-content: space-between; gap: 16px; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.7); backdrop-filter: blur(12px); margin-top: 10px; }
+      .gift-song-cover { width: 58px; height: 58px; border-radius: 16px; overflow: hidden; flex-shrink: 0; }
+      .gift-song-cover img { width: 100%; height: 100%; object-fit: cover; }
+      .gift-song-info { display: flex; flex-direction: column; flex: 1; }
+      .gift-song-title { font-size: 15px; font-weight: 700; color: #000000; margin-bottom: 3px; } /* Judul lagu gift ke hitam */
+      .gift-song-artist { font-size: 12px; color: #000000; } /* Artis gift ke hitam */
+
+      .gift-play-btn { width: 48px; height: 48px; border-radius: 50%; border: none; background: linear-gradient(135deg, #ff7ea8 0%, #ff4f84 100%); color: white; cursor: pointer; font-size: 16px; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 18px rgba(255,79,132,0.35); transition: all 0.25s ease; }
+      .gift-play-btn:hover { transform: scale(1.08); box-shadow: 0 10px 24px rgba(255,79,132,0.45); }
+
+      #page7 { border-radius: 28px; padding: 24px 18px; }
+    </style>
+  </head>
+  <body>
+    <div class="floating-elements" id="floatingElements"></div>
+
+    <div class="app-container">
+      <section id="page1" class="page-section active">
+        <div style="margin-bottom: 18px">
+          <svg width="55" height="55" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M50 85C50 85 85 60 85 37.5C85 20.5 71.5 10 50 28C28.5 10 15 20.5 15 37.5C15 60 50 85 50 85Z" fill="#ffb7b2" stroke="#fff" stroke-width="3" />
+            <circle cx="35" cy="35" r="4" fill="#fff" />
+            <circle cx="65" cy="35" r="4" fill="#fff" />
+          </svg>
+        </div>
+        <h1>welcome to my secret place</h1>
+        <p class="subtitle">please enter ur pasword</p>
+
+        <div class="pin-area">
+          <span class="flower flower-1"></span>
+          <span class="flower flower-2"></span>
+          <span class="flower flower-3"></span>
+          <span class="heart heart-1">❤</span>
+          <span class="heart heart-2">❤</span>
+
+          <div class="pin-container">
+            <input type="password" maxlength="1" class="pin-input" />
+            <input type="password" maxlength="1" class="pin-input" />
+            <input type="password" maxlength="1" class="pin-input" />
+            <input type="password" maxlength="1" class="pin-input" />
+            <input type="password" maxlength="1" class="pin-input" />
+            <input type="password" maxlength="1" class="pin-input" />
+          </div>
+        </div>
+
+        <button class="btn" onclick="verifyPasscode()">
+          Open <i class="fa-solid fa-heart"></i>
+        </button>
+      </section>
+
+      <section id="page2" class="page-section">
+        <h1>time so quickly, but I'm so greatful to meet you.</h1>
+        <p class="subtitle" style="margin-bottom: 10px">Setiap detik yang berlalu telah membentuk dirimu yang sekarang.</p>
+
+        <div class="timer-container">
+          <div class="timer-box"><span class="timer-val" id="yearsVal">00</span><span class="timer-label">Years</span></div>
+          <div class="timer-box"><span class="timer-val" id="monthsVal">00</span><span class="timer-label">Months</span></div>
+          <div class="timer-box"><span class="timer-val" id="daysVal">00</span><span class="timer-label">Days</span></div>
+          <div class="timer-box"><span class="timer-val" id="hoursVal">00</span><span class="timer-label">Hours</span></div>
+          <div class="timer-box"><span class="timer-val" id="minsVal">00</span><span class="timer-label">Minutes</span></div>
+          <div class="timer-box"><span class="timer-val" id="secsVal">00</span><span class="timer-label">Seconds</span></div>
+        </div>
+
+        <button class="btn" onclick="navigateTo('page3')">
+          Next <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </section>
+
+      <section id="page3" class="page-section">
+        <h2 style="color: #ff85a2; font-size: 14px; letter-spacing: 1px; margin-bottom: 5px;">A LITTLE BIRTHDAY SURPRISE</h2>
+        <h1>HI, LOVE!</h1>
+        <p class="subtitle">Do you want to see a little surprise for you?</p>
+
+        <div class="cake-wrap">
+          <div class="candles">
+            <div class="candle-unit"><div class="flame"></div><div class="candle"></div></div>
+            <div class="candle-unit"><div class="flame" style="animation-delay: 0.3s"></div><div class="candle"></div></div>
+          </div>
+          <div class="frosting-top">
+            <div class="puff"></div><div class="puff"></div><div class="puff"></div><div class="puff"></div><div class="puff"></div><div class="puff"></div><div class="puff"></div>
+          </div>
+          <div class="cake-tag"></div>
+          <div class="cake-body"></div>
+          <div class="stars">
+            <span class="star">★</span><span class="star" style="font-size: 22px">★</span><span class="star">★</span><span class="star" style="font-size: 22px">★</span><span class="star">★</span>
+          </div>
+          <div class="swag-wrap">
+            <svg class="swag-svg" viewBox="0 0 190 44">
+              <path d="M0,10 Q25,36 47,24 Q70,12 95,34 Q120,12 143,24 Q165,36 190,10" fill="none" stroke="#f0ece0" stroke-width="14" stroke-linecap="round" />
+              <path d="M0,10 Q25,36 47,24 Q70,12 95,34 Q120,12 143,24 Q165,36 190,10" fill="none" stroke="#f8f5ed" stroke-width="8" stroke-linecap="round" />
+            </svg>
+          </div>
+          <div class="rosette left"></div><div class="rosette right"></div>
+          <div class="pearls">
+            <div class="pearl"></div><div class="pearl"></div><div class="pearl"></div><div class="pearl"></div><div class="pearl"></div><div class="pearl"></div><div class="pearl"></div><div class="pearl"></div><div class="pearl"></div><div class="pearl"></div><div class="pearl"></div><div class="pearl"></div>
+          </div>
+          <div class="plate"></div>
+        </div>
+
+        <div class="btn-group">
+          <button class="btn" style="flex: 1" onclick="acceptSurprise()">Yes, my love</button>
+          <button class="btn btn-outline" style="flex: 1" id="noBtn" onmouseover="dodgeButton()">No</button>
+        </div>
+      </section>
+
+      <section id="page4" class="page-section">
+        <h2 style="font-size: 16px; margin-bottom: 4px">These are for you</h2>
+        <p class="subtitle" style="margin-bottom: 20px">A few little things made with love, wrapped in ribbon bows just for your special day.</p>
+
+        <div class="bento-grid">
+          <div class="bento-item" onclick="navigateTo('page5')">
+            <div class="bento-icon"><i class="fa-solid fa-camera-retro" style="color: #ffb7b2"></i></div>
+            <div class="bento-title">Camera</div>
+            <div class="bento-desc">Open your sweet photo booth gallery.</div>
+          </div>
+
+          <div class="bento-item" onclick="navigateTo('page6')">
+            <div class="bento-icon"><i class="fa-solid fa-music" style="color: #b3c5ff"></i></div>
+            <div class="bento-title">Song</div>
+            <div class="bento-desc">Play your special song.</div>
+          </div>
+
+          <div class="bento-item" onclick="navigateTo('page8')">
+            <div class="bento-icon"><i class="fa-solid fa-envelope-open-text" style="color: #ff85a2"></i></div>
+            <div class="bento-title">A letter</div>
+            <div class="bento-desc">Open a lovely envelope and read a message.</div>
+          </div>
+
+          <div class="bento-item" onclick="navigateTo('page7')">
+            <div class="bento-icon"><i class="fa-solid fa-gift" style="color: #a3e2c9"></i></div>
+            <div class="bento-title">Present</div>
+            <div class="bento-desc">It is time to open your present</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="page5" class="page-section">
+        <div class="back-nav" onclick="navigateTo('page4')"><i class="fa-solid fa-chevron-left"></i> Back to Menu</div>
+        <h2 style="font-size: 10px; color: #ff85a2; margin-bottom: 2px">a little gallery for my Love</h2>
+        <p class="subtitle" style="margin-bottom: 20px">Every photo holds a memory I never want to forget. 💙</p>
+
+        <div class="photo-hero-box"><div class="photo-hero-text">Happy Birthday To <br/> My Favorite Person 💖</div></div>
+
+        <div class="photobooth-container">
+          <div style="display:flex; flex-direction:column; gap:16px;">
+            <div class="instax-card"><div class="instax-img-frame"><img src="foto1.jpeg" alt=""></div><div class="instax-caption">Happy birthday 🎉</div></div>
+            <div class="instax-card"><div class="instax-img-frame"><img src="foto2.jpeg" alt=""></div><div class="instax-caption">Bertambah usia, <br/>bertambah bahagia ✨</div></div>
+            <div class="instax-card"><div class="instax-img-frame"><img src="foto3.jpeg" alt=""></div><div class="instax-caption">Semoga sehat selalu dan <br/>dimudahkan segala urusannya 🤍</div></div>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:16px;">
+            <div class="instax-card"><div class="instax-img-frame"><img src="foto4.jpeg" alt=""></div><div class="instax-caption">Semoga semua harapan <br/> baikmu tercapai 🌷</div></div>
+            <div class="instax-card"><div class="instax-img-frame"><img src="foto5.jpeg" alt=""></div><div class="instax-caption">Terima kasih sudah hadir <br/>dan menjadi orang yang berarti 🫶</div></div>
+            <div class="instax-card"><div class="instax-img-frame"><img src="foto6.jpeg" alt=""></div><div class="instax-caption">Enjoy your special day, <br/>you deserve all the happiness 🥳🎂</div></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="page6" class="page-section">
+        <div class="back-nav" onclick="navigateTo('page4')"><i class="fa-solid fa-chevron-left"></i> Kembali ke Menu</div>
+        <h2 style="font-size: 16px; margin-bottom: 2px">For Your Ears</h2>
+        <p class="subtitle" id="songSubtitleDesc" style="margin-bottom: 15px">A special song for this page. This song feels soft, warm, and full of love - just like this page.</p>
+
+        <div class="spotify-card">
+          <div class="spotify-header">
+            <div class="spotify-album-art spinning-album" id="albumArtBox">
+              <img style="width: 80px; height: 80px; object-fit: cover;" src="https://i.pinimg.com/736x/93/16/d3/9316d307ad5c46370464e391b708a0ce.jpg" alt="album cover">
+            </div>
+            <div class="spotify-track-info">
+              <div class="spotify-title">Shape Of My Heart</div>
+              <div class="spotify-artist">Backstreet Boys</div>
+            </div>
+            <div style="color: #ff85a2; cursor: pointer" onclick="toggleHeart(this)"><i class="fa-solid fa-heart"></i></div>
+          </div>
+
+          <div class="spotify-lyrics-box"><div class="spotify-lyrics-line">“Now let me show you the shape of my heart”</div></div>
+          <div class="spotify-progress-bar" onclick="seekTrack(event)"><div class="spotify-progress-fill" id="trackFill"></div></div>
+
+          <div style="display:flex; justify-content:space-between; margin-top:8px; font-size:11px; color:#000000;">
+            <span id="currentTime">0:00</span><span id="durationTime">0:00</span>
+          </div>
+
+          <div class="spotify-controls">
+            <i class="fa-solid fa-backward-step" style="opacity: 0.5"></i>
+            <div class="spotify-play-btn" onclick="toggleAudioPlayback()"><i class="fa-solid fa-play" id="playIcon"></i></div>
+            <i class="fa-solid fa-forward-step" style="opacity: 0.5"></i>
+          </div>
+
+          <div class="spotify-footer-links">
+            <a href="https://open.spotify.com/track/35o9a4iAfLl5jRmqMX9c1D?si=cac3dd59f8a54605" target="_blank" class="spotify-link"><i class="fa-brands fa-spotify" style="color: #1db954"></i> + Save on Spotify</a>
+            <a href="https://open.spotify.com/track/35o9a4iAfLl5jRmqMX9c1D?si=cac3dd59f8a54605" target="_blank" class="spotify-link">Open on Spotify <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+          </div>
+        </div>
+
+        <audio id="mainAudioPlayer" loop><source src="shapeofmyheart.mp3" type="audio/mpeg" /></audio>
+        <button class="btn" style="margin-top: 20px; width: 100%" onclick="revealDeepLyricsPage()">Lihat Pesan Lagu <i class="fa-solid fa-comment-heart"></i></button>
+      </section>
+
+      <section id="page7" class="page-section">
+        <div class="back-nav" onclick="navigateTo('page4')"><i class="fa-solid fa-chevron-left"></i> Back</div>
+        <h1>Special Present</h1>
+        <p class="subtitle">i made this little page only for you.</p>
+
+        <div class="gift-box-wrapper" onclick="openGiftCard()">
+          <div class="gift-box" id="giftBox">
+            <div class="gift-lid"></div><div class="gift-ribbon-v"></div>
+            <div class="gift-body"><div class="gift-ribbon-h"></div></div>
+            <div class="gift-emoji" id="giftEmoji">🎁</div>
+          </div>
+          <div class="gift-tap-text" id="giftTapText">tap to open</div>
+        </div>
+
+        <div class="gift-card-content" id="giftCardContent">
+          <div class="gift-photo"><img src="gift.jpeg" alt=""></div>
+          <div class="gift-message">this song always remind me for you, since i meet you.</div>
+          <div class="gift-song-header"><div class="gift-song-bigtitle">All of Me</div><div class="gift-song-bigartist">Jhon Legend</div></div>
+
+          <div class="gift-lyric-box">
+            <div class="gift-lyric-main">“Cause all of me loves all of you”</div>
+            <div class="gift-lyric-desc">this journey hasn’t been easy, but i pray that we’ll always find a way through it and keep holding on, until destiny finally brings us together.</div>
+          </div>
+
+          <div class="gift-music-card">
+            <div class="gift-song-cover"><img src="https://i.pinimg.com/736x/f1/24/bb/f124bb18a0a8594289e6bb8be7d54313.jpg" alt=""></div>
+            <div class="gift-song-info"><div class="gift-song-title">All of Me</div><div class="gift-song-artist">Jhon Legend</div></div>
+            <button class="gift-play-btn" onclick="event.stopPropagation(); toggleGiftSong()"><i class="fa-solid fa-play" id="giftPlayIcon"></i></button>
+          </div>
+
+          <audio id="giftAudio"><source src="all_of_me.mp3" type="audio/mpeg"></audio>
+        </div>
+      </section>
+
+      <section id="page8" class="page-section">
+        <div class="back-nav" onclick="navigateTo('page4')"><i class="fa-solid fa-chevron-left"></i> Back</div>
+        <h1>Private Letter</h1>
+        <p class="subtitle">i wrapped my deepest thoughts into this sweet paper. tap the heart to open it up.</p>
+
+        <div class="envelope-wrapper" onclick="openLetterModal()">
+          <div class="envelope"><div class="envelope-heart"><i class="fa-solid fa-heart"></i></div></div>
+        </div>
+        <p style="font-size: 11px; color: #000000; font-style: italic;">made with pure love</p>
+      </section>
+    </div>
+
+    <div class="letter-modal" id="letterModal">
+      <div class="letter-paper">
+        <div class="back-nav" onclick="closeLetterModal()" style="margin-bottom: 20px;"><i class="fa-solid fa-xmark"></i> Close Letter</div>
+        <div style="text-align: center; color: var(--accent-color); font-size: 24px; margin-bottom: 15px;"><i class="fa-solid fa-envelope-open"></i></div>
+        <div class="letter-text">
+          Dear You,
+
+          Hari ini adalah hari tentangmu.
+
+          Bertambahnya usia bukan hanya tentang angka, tetapi juga tentang perjalanan panjang yang telah kamu lalui. Ada begitu banyak pengalaman, pelajaran, tantangan, dan pencapaian yang telah membentukmu menjadi pribadi seperti sekarang. Aku harap di hari spesial ini kamu bisa melihat kembali sejauh apa langkahmu telah berjalan dan menyadari bahwa kamu telah berkembang lebih dari yang mungkin kamu sadari.
+
+          Di usia yang baru ini, aku berharap kamu selalu diberikan kesehatan, kebahagiaan, dan ketenangan dalam menjalani setiap hari. Semoga hal-hal baik yang sedang kamu perjuangkan perlahan menemukan jalannya untuk datang kepadamu, dan semoga setiap usaha yang kamu lakukan membawa hasil yang sepadan dengan kerja kerasmu.
+
+          Terima kasih karena telah menjadi bagian yang begitu berarti dalam hidupku. Kehadiranmu telah membawa banyak cerita, tawa, dan kenangan yang selalu akan aku syukuri. Bahkan hari-hari yang sederhana terasa lebih berkesan karena ada dirimu di dalamnya.
+
+          Memasuki babak baru dalam perjalanan hidupmu, aku berharap kamu terus percaya pada dirimu sendiri. Semoga kamu selalu memiliki alasan untuk tersenyum, kekuatan saat menghadapi masa-masa sulit, dan keberanian untuk mengejar hal-hal yang benar-benar kamu impikan.
+
+          Yang terpenting, aku berharap hari ini kamu meluangkan sedikit waktu untuk menghargai dirimu sendiri. Karena kamu pantas mendapatkan segala bentuk cinta, apresiasi, dan kebahagiaan yang hadir dalam hidupmu.
+
+          Selamat ulang tahun.
+
+          Semoga tahun ini menjadi tahun yang lebih baik, lebih bahagia, dan lebih indah daripada tahun-tahun sebelumnya.
+        </div>
+      </div>
+    </div>
+
+    <script>
+      /* =========================================================================
+         PROTEKSI KEAMANAN TINGKAT TINGGI (ANTI-INSPECT / ANTI-DEVTOOLS SYSTEM)
+         ========================================================================= */
+      
+      // 1. Matikan Klik Kanan secara absolut
+      document.addEventListener('contextmenu', function(e) {
+        e.preventDefault();
+      });
+
+      // 2. Matikan Kombinasi Shortcut Keyboard Developer Tools
+      document.addEventListener('keydown', function(e) {
+        // Blokir F12
+        if (e.key === "F12") {
+          e.preventDefault();
+          return false;
+        }
+        // Blokir Ctrl+Shift+I, Ctrl+Shift+J, Ctrl+Shift+C
+        if (e.ctrlKey && e.shiftKey && (e.key === "I" || e.key === "J" || e.key === "C" || e.key === "i" || e.key === "j" || e.key === "c")) {
+          e.preventDefault();
+          return false;
+        }
+        // Blokir Ctrl+U (View Source)
+        if (e.ctrlKey && (e.key === "U" || e.key === "u")) {
+          e.preventDefault();
+          return false;
+        }
+        // Blokir Ctrl+S (Save Page)
+        if (e.ctrlKey && (e.key === "S" || e.key === "s")) {
+          e.preventDefault();
+          return false;
+        }
+      });
+
+      // 3. Infinite Debugger Loop: Membekukan Browser jika Developer Tools Terbuka Paksa
+      setInterval(function() {
+        (function() {
+          try {
+            (function a(i) {
+              if (("" + i / i).length !== 1 || i % 20 === 0) {
+                (function() {}).constructor("debugger")();
+              } else {
+                debugger;
+              }
+              a(++i);
+            })(0);
+          } catch (e) {}
+        })();
+      }, 200);
+
+      /* =========================================================================
+         CORE PLATFORM LOGIC APPLICATION FRAMEWORK
+         ========================================================================= */
+      const CORRECT_PASSCODE = "160423";
+
+      function generateFloatingElements() {
+        const container = document.getElementById("floatingElements");
+        const icons = ["🌸", "✨", "💖", "☁️", "🎈", "💕"];
+        for (let i = 0; i < 18; i++) {
+          const item = document.createElement("span");
+          item.className = "floating-item";
+          item.innerText = icons[Math.floor(Math.random() * icons.length)];
+          item.style.left = Math.random() * 100 + "vw";
+          item.style.animationDelay = Math.random() * 6 + "s";
+          item.style.fontSize = Math.random() * 14 + 14 + "px";
+          container.appendChild(item);
+        }
+      }
+      window.addEventListener("DOMContentLoaded", generateFloatingElements);
+
+      function navigateTo(pageId) {
+        document.querySelectorAll(".page-section").forEach((section) => {
+          section.classList.remove("active");
+        });
+        const targetSection = document.getElementById(pageId);
+        if (targetSection) {
+          targetSection.classList.add("active");
+        }
+
+        if (pageId === 'page6') {
+          const giftAudio = document.getElementById("giftAudio");
+          if (giftAudio && !giftAudio.paused) {
+            giftAudio.pause();
+            giftAudio.currentTime = 0;
+            giftPlaying = false;
+            document.getElementById("giftPlayIcon").className = "fa-solid fa-play";
+          }
+
+          if (!isPlaying) {
+            player.play().catch(err => console.log("Auto-play blocked by interaction restriction specs."));
+            document.getElementById("playIcon").className = "fa-solid fa-pause";
+            isPlaying = true;
+          }
+        }
+      }
+
+      function verifyPasscode() {
+        const inputs = document.querySelectorAll(".pin-input");
+        let enteredPin = "";
+        inputs.forEach((input) => { enteredPin += input.value; });
+
+        if (enteredPin === CORRECT_PASSCODE) {
+          initCountdownTimer();
+          navigateTo("page2");
+        } else {
+          alert("kode nya salah sayang 😔");
+          inputs.forEach((input) => { input.value = ""; });
+          inputs[0].focus();
+        }
+      }
+
+      const pinInputs = document.querySelectorAll(".pin-input");
+      pinInputs.forEach((input, index) => {
+        input.addEventListener("input", (e) => {
+          e.target.value = e.target.value.replace(/[^0-9]/g, "");
+          if (e.target.value && index < pinInputs.length - 1) { pinInputs[index + 1].focus(); }
+        });
+        input.addEventListener("keydown", (e) => {
+          if (e.key === "Backspace" && !input.value && index > 0) { pinInputs[index - 1].focus(); }
+        });
+      });
+
+      // Logika kalkulasi akumulasi total bulan murni
+      function initCountdownTimer() {
+        const startDate = new Date("2007-06-06T00:00:00");
+        function updateTimer() {
+          const now = new Date();
+          
+          let years = now.getFullYear() - startDate.getFullYear();
+          let baseMonths = now.getMonth() - startDate.getMonth();
+          let days = now.getDate() - startDate.getDate();
+          let hours = now.getHours() - startDate.getHours();
+          let minutes = now.getMinutes() - startDate.getMinutes();
+          let seconds = now.getSeconds() - startDate.getSeconds();
+
+          if (seconds < 0) {
+            seconds += 60;
+            minutes--;
+          }
+          if (minutes < 0) {
+            minutes += 60;
+            hours--;
+          }
+          if (hours < 0) {
+            hours += 24;
+            days--;
+          }
+          if (days < 0) {
+            const previousMonth = new Date(now.getFullYear(), now.getMonth(), 0);
+            days += previousMonth.getDate();
+            baseMonths--;
+          }
+          if (baseMonths < 0) {
+            baseMonths += 12;
+            years--;
+          }
+
+          // Menghitung akumulasi TOTAL BULAN murni dari awal jadian sampai detik ini
+          let totalMonths = (now.getFullYear() - startDate.getFullYear()) * 12 + (now.getMonth() - startDate.getMonth());
+          // Koreksi jika sisa tanggal berjalan belum mencapai hari jadian di bulan berjalan
+          if (now.getDate() < startDate.getDate()) {
+            totalMonths--;
+          }
+          if (totalMonths < 0) totalMonths = 0;
+
+          document.getElementById("yearsVal").innerText = years < 10 ? "0" + years : years;
+          document.getElementById("monthsVal").innerText = totalMonths < 10 ? "0" + totalMonths : totalMonths;
+          document.getElementById("daysVal").innerText = days < 10 ? "0" + days : days;
+          document.getElementById("hoursVal").innerText = hours < 10 ? "0" + hours : hours;
+          document.getElementById("minsVal").innerText = minutes < 10 ? "0" + minutes : minutes;
+          document.getElementById("secsVal").innerText = seconds < 10 ? "0" + seconds : seconds;
+        }
+        updateTimer();
+        setInterval(updateTimer, 1000);
+      }
+
+      function dodgeButton() {
+        const btn = document.getElementById("noBtn");
+        const x = Math.random() * 120 - 60;
+        const y = Math.random() * 120 - 60;
+        btn.style.transform = `translate(${x}px, ${y}px)`;
+      }
+
+      function acceptSurprise() { navigateTo("page4"); }
+      function toggleHeart(element) { element.style.color = element.style.color === "rgb(255, 133, 162)" ? "#5b5b8c" : "#ff85a2"; }
+
+      const player = document.getElementById("mainAudioPlayer");
+      const fill = document.getElementById("trackFill");
+      const currentTimeEl = document.getElementById("currentTime");
+      const durationTimeEl = document.getElementById("durationTime");
+      let isPlaying = false;
+
+      function toggleAudioPlayback() {
+        const icon = document.getElementById("playIcon");
+        const giftAudio = document.getElementById("giftAudio");
+
+        if (!isPlaying) {
+            if (giftAudio && !giftAudio.paused) {
+              giftAudio.pause();
+              giftAudio.currentTime = 0;
+              giftPlaying = false;
+              document.getElementById("giftPlayIcon").className = "fa-solid fa-play";
+            }
+            player.play();
+            icon.className = "fa-solid fa-pause";
+            isPlaying = true;
+        } else {
+            player.pause();
+            icon.className = "fa-solid fa-play";
+            isPlaying = false;
+        }
+      }
+
+      function formatTime(time) {
+        const mins = Math.floor(time / 60);
+        const secs = Math.floor(time % 60);
+        return `${mins}:${secs < 10 ? "0" : ""}${secs}`;
+      }
+
+      player.addEventListener("timeupdate", () => {
+        const progress = (player.currentTime / player.duration) * 100;
+        if(fill) fill.style.width = progress + "%";
+        if(currentTimeEl) currentTimeEl.textContent = formatTime(player.currentTime);
+      });
+
+      player.addEventListener("loadedmetadata", () => {
+        if(durationTimeEl) durationTimeEl.textContent = formatTime(player.duration);
+      });
+
+      function seekTrack(e) {
+        const bar = e.currentTarget;
+        const rect = bar.getBoundingClientRect();
+        const clickX = e.clientX - rect.left;
+        const widthPercent = clickX / rect.width;
+        player.currentTime = widthPercent * player.duration;
+      }
+
+      player.addEventListener("ended", () => {
+        document.getElementById("playIcon").className = "fa-solid fa-play";
+        isPlaying = false;
+      });
+
+      function revealDeepLyricsPage() {
+        document.getElementById("songSubtitleDesc").innerText = "this song always remind me for you, since i meet you.";
+        const lyricBox = document.querySelector(".spotify-lyrics-box");
+        lyricBox.style.background = "rgba(255, 183, 178, 0.25)";
+        lyricBox.innerHTML = `
+            <div class="spotify-lyrics-line" style="margin-bottom:8px; font-weight:600; color:#000000;">"Now let me show you the shape of my heart"</div>
+            <div class="spotify-lyrics-line" style="font-size:11.5px; color:#000000;">because some feelings are easier to show than they are to explain.</div>
+        `; /* Mengubah lirik pop up rahasia spotify ke hitam */
+      }
+
+      function openGiftCard() {
+        const box = document.getElementById("giftBox");
+        const tapText = document.getElementById("giftTapText");
+        if (box.classList.contains("open")) return;
+
+        box.classList.add("open");
+        tapText.style.display = "none";
+
+        setTimeout(() => {
+          const content = document.getElementById("giftCardContent");
+          content.classList.add("show");
+          content.style.display = "block";
+        }, 700);
+      }
+
+      let giftPlaying = false;
+      function toggleGiftSong() {
+        const audio = document.getElementById("giftAudio");
+        const icon = document.getElementById("giftPlayIcon");
+        const mainPlayIcon = document.getElementById("playIcon");
+
+        if (!giftPlaying) {
+          if (!player.paused) {
+            player.pause();
+            isPlaying = false;
+            if(mainPlayIcon) mainPlayIcon.className = "fa-solid fa-play";
+          }
+          audio.play();
+          icon.className = "fa-solid fa-pause";
+          giftPlaying = true;
+        } else {
+          audio.pause();
+          icon.className = "fa-solid fa-play";
+          giftPlaying = false;
+        }
+      }
+
+      function openLetterModal() { document.getElementById("letterModal").style.display = "flex"; }
+      function closeLetterModal() { document.getElementById("letterModal").style.display = "none"; }
+    </script>
+  </body>
+</html>
